@@ -26,8 +26,9 @@ export const Header = () => {
           <ElseoddLogo className="h-8 sm:h-10 w-auto" />
         </Link>
 
-        {/* Right: Desktop Navigation */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
+        {/* Right: Desktop Navigation + contact email */}
+        <div className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary Navigation" className="flex items-center gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = currentRoute === item.path;
             return (
@@ -60,6 +61,28 @@ export const Header = () => {
             );
           })}
         </nav>
+
+          {/* Separator */}
+          <span className="h-4 w-px bg-[#E4E7EB]" aria-hidden="true" />
+
+          {/* Contact email — subtle pill, desktop only */}
+          <a
+            href="mailto:contact@elseodd.com"
+            className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-[#747985] hover:text-[#2684FF] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2684FF] focus-visible:ring-offset-2 rounded"
+            aria-label="Email us at contact@elseodd.com"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              className="w-3.5 h-3.5 shrink-0 text-[#2684FF] opacity-60 group-hover:opacity-100 transition-opacity"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M2 7 L10 12 L18 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            contact@elseodd.com
+          </a>
+        </div>
 
         {/* Mobile Menu Toggle Button */}
         <button
@@ -113,6 +136,22 @@ export const Header = () => {
               </NavLink>
             );
           })}
+
+          {/* Contact email — always visible in mobile menu */}
+          <div className="mt-2 pt-3 border-t border-[#F1F4F8]">
+            <a
+              href="mailto:contact@elseodd.com"
+              className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-[#747985] hover:bg-[#F8FAFC] hover:text-[#2684FF] transition-colors text-base font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2684FF]"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Send email to contact@elseodd.com"
+            >
+              <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4 shrink-0 text-[#2684FF]" aria-hidden="true">
+                <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" strokeWidth="1.7" />
+                <path d="M2 7 L10 12 L18 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              contact@elseodd.com
+            </a>
+          </div>
         </nav>
       )}
     </header>

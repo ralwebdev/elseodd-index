@@ -1,68 +1,80 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { RevealSection } from '../../components/RevealSection';
-import { HandDrawnUnderline, VerticalBlueAccent, SketchArrowRight, SketchArrowDown } from '../../components/decorations/Decorations';
-import { HeroLabSketch, AboutFlaskSketch, OpenNotebookSketch } from '../../components/illustrations/Illustrations';
-import { IconResearch, IconExperiment, IconBodge, IconBuild, IconQuestion, IconExplore, IconLearn, IconIterate, IconIndependent, IconSmallScale, IconOpenEnded } from '../../components/icons/Icons';
+import { IconResearch, IconExperiment, IconBuild } from '../../components/icons/Icons';
+
+const whatWeDo = [
+  {
+    title: 'Research',
+    description: 'Ask, explore, and understand interesting problems deeply before jumping to solutions.',
+    icon: <IconResearch />,
+    accent: 'bg-[#EDF5FF]',
+    tag: '01',
+  },
+  {
+    title: 'Experiment',
+    description: 'Try out ideas, run small tests, and let the results guide the next step.',
+    icon: <IconExperiment />,
+    accent: 'bg-[#F0FDF4]',
+    tag: '02',
+  },
+  {
+    title: 'Build',
+    description: 'Turn working ideas into simple, useful workflows and prototypes.',
+    icon: <IconBuild />,
+    accent: 'bg-[#FFF7ED]',
+    tag: '03',
+  },
+];
 
 export default function WhatWeDoSection() {
-
-  const whatWeDo = [
-    {
-      title: 'Research',
-      description: 'Ask, explore, and understand interesting problems.',
-      icon: <IconResearch />,
-    },
-    {
-      title: 'Experiment',
-      description: 'Try out ideas, run small tests, and learn from the results.',
-      icon: <IconExperiment />,
-    },
-    {
-      title: 'Build',
-      description: 'Turn working ideas into simple workflows and prototypes.',
-      icon: <IconBuild />,
-    },
-  ];
-
-
-
-
   return (
-<RevealSection>
-        <section className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-[#E4E7EB]">
-          <div className="mb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#747985] mb-2">
-              WHAT WE DO
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#252B39] tracking-tight">
-              Practical exploration, step by step.
-            </h2>
-          </div>
+    <RevealSection>
+      <section className="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-20 border-t border-[#E4E7EB]">
 
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E4E7EB]">
-            {whatWeDo.map((item, idx) => (
-              <div
-                key={item.title}
-                className={`group py-6 md:py-2 ${
-                  idx === 0
-                    ? 'md:pr-8'
-                    : idx === whatWeDo.length - 1
-                    ? 'md:pl-8'
-                    : 'md:px-8'
-                }`}
-              >
-                <div className="mb-4">{item.icon}</div>
-                <h3 className="text-lg font-semibold text-[#252B39] mb-1.5">
-                  {item.title}
-                </h3>
-                <p className="text-[15px] text-[#747985] leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+        {/* Section header — stacked always, not side-by-side, to stay readable on small screens */}
+        <div className="mb-8 sm:mb-12">
+          <div className="flex items-center gap-2.5 mb-3">
+            <span className="inline-block w-4 h-0.5 bg-[#2684FF] rounded-full" />
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#747985]">
+              What We Do
+            </p>
           </div>
-        </section>
-      </RevealSection>
+          <h2 className="text-[1.6rem] sm:text-[1.9rem] font-bold text-[#252B39] tracking-tight leading-snug">
+            Practical exploration,{' '}
+            <span className="font-sketch text-[#2684FF] text-[1.1em]">step by step.</span>
+          </h2>
+          <p className="mt-3 text-[16px] sm:text-[17px] text-[#747985] leading-[1.75] max-w-lg">
+            Three modes of working, one continuous loop of learning.
+          </p>
+        </div>
+
+        {/* Cards — 1 column on mobile, 3 on desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+          {whatWeDo.map((item) => (
+            <div
+              key={item.title}
+              className="group relative bg-white border border-[#E4E7EB] rounded-2xl p-6 sm:p-7 hover:border-[#2684FF]/40 hover:shadow-md transition-all duration-300"
+            >
+              {/* Sketch tag number — faint watermark */}
+              <span className="absolute top-4 right-5 font-sketch text-3xl font-bold text-[#EAECEF] group-hover:text-[#2684FF]/20 transition-colors duration-300 select-none" aria-hidden="true">
+                {item.tag}
+              </span>
+
+              {/* Icon bubble */}
+              <div className={`inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-xl ${item.accent} mb-4 sm:mb-5`}>
+                {item.icon}
+              </div>
+
+              <h3 className="text-[1.05rem] font-semibold text-[#252B39] mb-2">{item.title}</h3>
+              <p className="text-[15px] sm:text-[16px] text-[#747985] leading-[1.75]">{item.description}</p>
+
+              {/* Bottom accent line on hover */}
+              <span className="block absolute bottom-0 left-6 right-6 h-0.5 bg-[#2684FF] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 rounded-full" />
+            </div>
+          ))}
+        </div>
+
+      </section>
+    </RevealSection>
   );
 }
