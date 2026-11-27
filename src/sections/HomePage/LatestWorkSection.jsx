@@ -28,7 +28,7 @@ export default function LatestWorkSection() {
                 </div>
               </div>
 
-              <Link to="/experiments"
+              <Link to="/work"
                 className="group self-start sm:self-auto inline-flex items-center gap-1.5 text-[15px] font-medium text-[#2684FF] hover:text-[#1A73E8] py-1.5 px-2 -ml-2 sm:ml-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2684FF]"
               >
                 <span>View All</span>

@@ -36,6 +36,13 @@ export const Footer = () => {
         >
           About
         </Link>
+        <Link to="/contact"
+          className={`text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2684FF] rounded px-1 py-0.5 ${
+            currentRoute === '/contact' ? 'text-[#2684FF]' : 'text-[#747985] hover:text-[#252B39]'
+          }`}
+        >
+          Contact
+        </Link>
       </nav>
     </div>
   </footer>

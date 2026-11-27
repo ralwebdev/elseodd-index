@@ -6,9 +6,8 @@ import { Footer } from './Footer';
 const metadata = {
   '/': ['elseodd.com | Independent experimental lab', 'Exploring random ideas, running small-scale experiments, and building practical solutions.'],
   '/about': ['About | elseodd.com', 'Learn about the curiosity-driven research and experiment lab.'],
-  '/experiments': ['Experiments | elseodd.com', 'Hands-on tests, quick trials, and odd ideas from the workbench.'],
-  '/research': ['Research | elseodd.com', 'Research notes and open questions from exploring unusual problems.'],
-  '/builds': ['Builds | elseodd.com', 'Small tools, workflows, and practical prototypes from the lab.'],
+  '/contact': ['Contact | elseodd.com', 'Get in touch with the elseodd lab.'],
+  '/work': ['Work | elseodd.com', 'Experiments, research notes, and practical builds from the lab.'],
 };
 
 export default function MainLayout() {
