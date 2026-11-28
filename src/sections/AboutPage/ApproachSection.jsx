@@ -63,7 +63,7 @@ export default function ApproachSection() {
               className="group relative flex flex-col bg-white border border-[#E4E7EB] rounded-2xl p-6 sm:p-7 hover:border-[#2684FF]/40 hover:shadow-md transition-all duration-300"
             >
               {/* Sketch annotation — now inline at top, never clips */}
-              <span className="inline-block self-start mb-4 bg-[#EDF5FF] rounded-full px-3 py-0.5 font-sketch text-xs font-bold text-[#2684FF]">
+              <span className="inline-block self-start mb-4 bg-[#EDF5FF] rounded-full px-3 py-0.5 font-sketch text-base font-bold text-[#2684FF]">
                 {item.sketchLabel}
               </span>
 
