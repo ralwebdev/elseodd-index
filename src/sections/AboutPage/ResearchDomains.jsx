@@ -1,5 +1,5 @@
 import { RevealSection } from '../../components/RevealSection';
-import { HandDrawnUnderline, SketchArrowRight } from '../../components/decorations/Decorations';
+import { HandDrawnUnderline } from '../../components/decorations/Decorations';
 import { IconExperiment, IconLearn } from '../../components/icons/Icons';
 
 const iconPaths = {
@@ -20,42 +20,72 @@ function DomainIcon({ type }) {
 }
 
 const domains = [
-  { id: '01', title: 'Intelligence & Computing', icon: 'intelligence', description: 'Exploring artificial intelligence, machine learning, algorithms, computational methods, and intelligent systems.' },
-  { id: '02', title: 'Software & Systems', icon: 'software', description: 'Exploring software, computing infrastructure, and unconventional approaches to building digital systems.' },
-  { id: '03', title: 'Automation & Workflows', icon: 'automation', description: 'Experimenting with simpler, smarter, and more practical ways of making everyday processes work.' },
-  { id: '04', title: 'Hardware & Physical Computing', icon: 'hardware', description: 'Bridging the digital and physical worlds through electronics, connected devices, and small-scale hardware experiments.' },
-  { id: '05', title: 'Data & Experimental Science', icon: 'science', description: 'Exploring data, computational models, simulations, and practical scientific questions through experimentation.' },
-  { id: '06', title: 'Creative & Interdisciplinary Exploration', icon: 'creative', description: 'Combining ideas, tools, and technologies from different disciplines to explore unusual possibilities and build unconventional solutions.' },
+  { id: '01', title: 'Intelligence & Computing', icon: 'intelligence', description: 'AI, machine learning, algorithms, computational methods, and intelligent systems.' },
+  { id: '02', title: 'Software & Systems', icon: 'software', description: 'Software, infrastructure, and unconventional approaches to building digital systems.' },
+  { id: '03', title: 'Automation & Workflows', icon: 'automation', description: 'Simpler, smarter, more practical ways of making everyday processes work.' },
+  { id: '04', title: 'Hardware & Physical Computing', icon: 'hardware', description: 'Electronics, connected devices, and small-scale hardware experiments.' },
+  { id: '05', title: 'Data & Experimental Science', icon: 'science', description: 'Data, simulations, computational models, and practical scientific questions.' },
+  { id: '06', title: 'Creative & Interdisciplinary', icon: 'creative', description: 'Combining ideas and tools from different disciplines to explore unusual possibilities.' },
 ];
 
 export default function ResearchDomains() {
   return (
     <RevealSection>
       <section id="research-domains" aria-labelledby="research-domains-heading" className="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-20 border-t border-[#E4E7EB]">
-        <div className="mb-8 sm:mb-12 max-w-2xl">
-          <div className="flex items-center gap-2.5 mb-3">
-            <span className="inline-block w-4 h-0.5 bg-[#2684FF] rounded-full" />
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#747985]">Research Domains</p>
+
+        {/* Header */}
+        <div className="mb-8 sm:mb-10 max-w-2xl">
+          <div className="flex items-center gap-2 mb-4">
+            <span className="w-4 h-px bg-[#2684FF]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9099A6]">
+              Research Domains
+            </span>
           </div>
-          <h2 id="research-domains-heading" className="text-[1.6rem] sm:text-[1.9rem] font-bold text-[#252B39] tracking-tight leading-snug">
-            What we're <span className="relative inline-block font-sketch text-[#2684FF] text-[1.1em]">curious about.<span className="block absolute left-0 right-0 -bottom-1.5"><HandDrawnUnderline className="w-full h-2.5" /></span></span>
+          <h2 id="research-domains-heading" className="text-[1.55rem] sm:text-[1.9rem] font-bold text-[#1E2432] tracking-tight leading-snug">
+            What we&apos;re{' '}
+            <span className="relative inline-block font-sketch text-[#2684FF] text-[1.1em] leading-none">
+              curious about.
+              <span className="block absolute left-0 right-0 -bottom-1">
+                <HandDrawnUnderline className="w-full h-2.5" />
+              </span>
+            </span>
           </h2>
-          <p className="mt-3 text-[16px] sm:text-[17px] text-[#747985] leading-[1.75] max-w-lg">Our curiosity isn't limited to a single discipline. We explore technologies, systems, and unconventional ideas wherever they lead us.</p>
+          <p className="mt-4 text-[1rem] sm:text-[1.0625rem] text-[#5A6270] leading-[1.8]">
+            Our curiosity isn&apos;t limited to a single discipline. We explore wherever ideas lead us.
+          </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+
+        {/* Domain cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {domains.map((domain) => (
-            <article key={domain.id} className="group relative flex flex-col bg-white border border-[#E4E7EB] rounded-2xl p-6 sm:p-7 hover:border-[#2684FF]/40 transition-colors duration-300 motion-reduce:transition-none">
-              <span className="absolute top-4 right-5 font-sketch text-3xl font-bold text-[#747985]" aria-label={`Domain ${domain.id}`}>{domain.id}</span>
-              <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#EDF5FF] mb-4 sm:mb-5"><DomainIcon type={domain.icon} /></div>
-              <h3 className="text-[1.05rem] font-semibold text-[#252B39] mb-2">{domain.title}</h3>
-              <p className="text-[15px] sm:text-[16px] text-[#747985] leading-[1.75]">{domain.description}</p>
+            <article
+              key={domain.id}
+              className="group relative flex flex-col bg-white border border-[#E8ECF0] rounded-2xl p-6 hover:border-[#2684FF]/50 hover:shadow-lg transition-all duration-300"
+            >
+              {/* Domain number */}
+              <span
+                className="absolute top-5 right-5 font-sketch text-3xl font-bold text-[#EDF0F4] group-hover:text-[#2684FF]/15 transition-colors select-none"
+                aria-hidden="true"
+              >
+                {domain.id}
+              </span>
+
+              {/* Icon */}
+              <div className="w-12 h-12 rounded-xl bg-[#EDF5FF] flex items-center justify-center mb-5 group-hover:bg-[#2684FF]/10 transition-colors duration-300">
+                <DomainIcon type={domain.icon} />
+              </div>
+
+              <h3 className="text-[1rem] font-semibold text-[#1E2432] mb-2 pr-6">{domain.title}</h3>
+              <p className="text-[0.9375rem] text-[#5A6270] leading-[1.8]">{domain.description}</p>
             </article>
           ))}
         </div>
-        <div className="mt-7 flex items-center gap-3 text-[#2684FF]">
-          <SketchArrowRight />
-          <p className="font-sketch text-3xl font-bold">Not boundaries, just starting points.</p>
-        </div>
+
+        {/* Footer note */}
+        <p className="mt-7 font-sketch text-[#2684FF] text-xl font-bold opacity-70">
+          Not boundaries — just starting points.
+        </p>
+
       </section>
     </RevealSection>
   );

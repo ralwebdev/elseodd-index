@@ -4,60 +4,47 @@ import { AboutFlaskSketch } from '../../components/illustrations/Illustrations';
 
 export default function AboutHeroSection() {
   return (
-    <section className="relative overflow-hidden max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-10 sm:pt-20 sm:pb-20">
+    <section className="max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-12 sm:pt-16 sm:pb-20">
+      <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
 
-      {/* Faint notebook-dot grid — desktop only to avoid visual noise on small screens */}
-      <div
-        className="pointer-events-none hidden sm:block absolute inset-0 notebook-dots opacity-[0.3]"
-        aria-hidden="true"
-      />
-
-      <div className="relative grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-center">
-
-        {/* Illustration — shown FIRST on mobile so the visual hooks attention immediately */}
-        <div className="md:col-span-5 flex justify-center md:order-2 md:justify-end">
-          {/* Cap the size on mobile so it doesn't eat the screen */}
-          <div className="relative w-40 sm:w-56 md:w-full">
-            <div
-              className="absolute inset-0 rounded-full bg-[#2684FF]/8 blur-3xl scale-110"
-              aria-hidden="true"
-            />
+        {/* Illustration — small and centred on mobile, right column on desktop */}
+        <div className="flex justify-center md:order-2 md:flex-shrink-0">
+          <div className="w-36 sm:w-48 md:w-64 lg:w-72">
             <AboutFlaskSketch />
           </div>
         </div>
 
-        {/* Text column */}
-        <div className="md:col-span-7 md:order-1 space-y-4 sm:space-y-6">
-
-          {/* Eyebrow label */}
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block w-5 h-0.5 bg-[#2684FF] rounded-full" />
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#747985]">
-              About elseodd.com
-            </p>
+        {/* Text block */}
+        <div className="md:order-1 flex-1 space-y-5">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-2">
+            <span className="w-4 h-px bg-[#2684FF]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9099A6]">
+              About the Lab
+            </span>
           </div>
 
-          {/* Headline — fluid size: 36px mobile → 52px desktop */}
-          <h1 className="text-[2.1rem] sm:text-[2.8rem] md:text-[3.25rem] font-bold tracking-tight text-[#252B39] leading-[1.14]">
-            A curiosity-driven research &amp;{' '}
-            <span className="relative inline-block">
-              <span className="text-[#2684FF] font-sketch font-bold text-[1.2em] leading-none tracking-normal">
+          {/* Headline */}
+          <h1 className="text-[2rem] sm:text-[2.6rem] md:text-[3rem] font-bold tracking-tight text-[#1E2432] leading-[1.15]">
+            A curiosity-driven<br className="hidden sm:block" /> research &amp;{' '}
+            <span className="relative inline-block whitespace-nowrap">
+              <span className="text-[#2684FF] font-sketch text-[1.18em] leading-none">
                 experiment
               </span>
-              <span className="block absolute left-0 right-0 -bottom-2">
-                <HandDrawnUnderline className="w-full h-3" />
+              <span className="block absolute left-0 right-0 -bottom-1.5">
+                <HandDrawnUnderline className="w-full h-2.5" />
               </span>
-            </span>{' '}
-            lab.
+            </span>
+            {' '}lab.
           </h1>
 
-          {/* Sub-copy — slightly larger on desktop for comfortable reading */}
-          <p className="text-base sm:text-lg text-[#747985] leading-[1.75] max-w-lg">
-            Exploring odd ideas, testing possibilities, and building small things that work.
+          {/* Sub-copy */}
+          <p className="text-[1.0625rem] sm:text-[1.125rem] text-[#5A6270] leading-[1.8] max-w-md">
+            Exploring odd ideas, testing possibilities, and building small things that work — just because they're worth trying.
           </p>
 
-          {/* Sketch tagline — hidden on the smallest screens where it wraps oddly */}
-          <p className="hidden xs:block font-sketch text-sm text-[#2684FF] font-bold tracking-widest opacity-70">
+          {/* Sketch tagline */}
+          <p className="font-sketch text-[#2684FF] text-base font-bold tracking-widest opacity-60">
             explore · experiment · build · learn
           </p>
         </div>
